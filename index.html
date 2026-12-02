@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muxammad Said — 3 yosh!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 15px 40px rgba(2, 132, 199, 0.4);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 24px;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .content-box {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+      animation: fadeIn 0.4s ease;
+    }
+    .long-text {
+      text-align: left;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 12px;
+      background: rgba(2, 6, 23, 0.5);
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s ease;
+      margin-top: 8px;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .react-btn {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+      margin-top: 12px;
+    }
+    .quiz-progress {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .quiz-q {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #38bdf8;
+      background: rgba(30, 58, 138, 0.4);
+      color: #f8fafc;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .opt-btn.correct {
+      background: #16a34a !important;
+      border-color: #4ade80 !important;
+      color: #ffffff;
+    }
+    .opt-btn.wrong-drop {
+      background: #dc2626 !important;
+      border-color: #f87171 !important;
+      pointer-events: none;
+      animation: dropDown 1.1s ease-in forwards;
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #334155;
+    }
+    .dot.active {
+      background: #38bdf8;
+    }
+    .particle {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 20;
+      animation: floatUp 2.2s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dropDown {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(260px) rotate(18deg); opacity: 0; }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-320px) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge" id="stepBadge">1 / 4 — Salomlashuv</div>
+    <h1 id="title">Assalomu alaykum! 🎂</h1>
+    
+    <div class="content-box" id="mainArea"></div>
+
+    <button class="btn" id="nextBtn" onclick="nextStep()">Keyingisi ➔</button>
+    <button class="btn react-btn" onclick="triggerReaction()">Reaksiya bosish ❤️🌹🎉</button>
+
+    <div class="dots">
+      <div class="dot active" id="dot0"></div>
+      <div class="dot" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      { q: "1. Bugun tugʻilgan kuni boʻlayotgan polvonning ismi nima?", opts: ["Muxammad Said", "Ali", "Jasur"], ans: 0 },
+      { q: "2. Muxammad Said bugun necha yoshga kirdi?", opts: ["2 yoshga", "3 yoshga", "5 yoshga"], ans: 1 },
+      { q: "3. 3 yoshli bolalar eng koʻp nimani yaxshi koʻradi?", opts: ["Oʻyinchoq mashinalarni", "Ishga borishni", "Gazeta oʻqishni"], ans: 0 },
+      { q: "4. Tugʻilgan kun tortining ustida nechta sham yonadi?", opts: ["10 ta", "3 ta", "1 ta"], ans: 1 },
+      { q: "5. Muxammad Said qanday bola boʻlib oʻsmoqda?", opts: ["Shirin va aqlli", "Juda jiddiy katta odam", "Uxlayveradigan"], ans: 0 },
+      { q: "6. Tugʻilgan kunda eng shirin narsa nima?", opts: ["Tugʻilgan kun torti", "Achchiq qalampir", "Limon"], ans: 0 },
+      { q: "7. Muxammad Said kelajakda kim boʻladi?", opts: ["Kuchli va zabardast yigit", "Kichkina chaqaloq", "Bilmayman"], ans: 0 },
+      { q: "8. Bugun uyda kimning kayfiyati eng zoʻr?", opts: ["Opam va Muxammad Saidning", "Hech kimning", "Qoʻshnining"], ans: 0 },
+      { q: "9. 3 yoshli qahramonga nima tilaymiz?", opts: ["Sogʻlik va baxtli bolalik", "Koʻp uy vazifa", "Yomgʻirli kun"], ans: 0 },
+      { q: "10. Muxammad Said kimning eng suyukli jiyani?", opts: ["Mening suyukli jiyanim!", "Begonaning", "Hech kimning"], ans: 0 }
+    ];
+
+    let step = 0;
+    let qIndex = 0;
+
+    function spawnEmojis(list, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "particle";
+        el.textContent = list[Math.floor(Math.random() * list.length)];
+        el.style.left = Math.random() * 90 + 4 + "vw";
+        el.style.top = Math.random() * 35 + 55 + "vh";
+        el.style.animationDuration = (Math.random() * 1 + 1.5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
+      }
+    }
+
+    function triggerReaction() {
+      if (step === 3) {
+        spawnEmojis(["🌹", "❤️", "🌸", "💐", "💖", "🌺"], 25);
+      } else {
+        spawnEmojis(["🎉", "🎂", "💙", "⭐", "🎈", "👏"], 18);
+      }
+    }
+
+    function renderQuiz() {
+      const item = quizData[qIndex];
+      const mainArea = document.getElementById("mainArea");
+      let html = `<div class="quiz-progress">Savol: ${qIndex + 1} / ${quizData.length}</div>`;
+      html += `<div class="quiz-q">${item.q}</div><div class="options">`;
+      item.opts.forEach((opt, idx) => {
+        html += `<button class="opt-btn" onclick="checkAnswer(this, ${idx === item.ans})">${opt}</button>`;
+      });
+      html += `</div>`;
+      mainArea.innerHTML = html;
+    }
+
+    function checkAnswer(btn, isCorrect) {
+      if (isCorrect) {
+        btn.classList.add("correct");
+        spawnEmojis(["🎉", "⭐", "👏", "💙"], 12);
+        setTimeout(() => {
+          qIndex++;
+          if (qIndex < quizData.length) {
+            renderQuiz();
+          } else {
+            document.getElementById("mainArea").innerHTML = `
+              <div style="padding: 16px 0; font-size: 18px; color: #4ade80; font-weight: 700;">
+                Barakalla! Muxammad Said haqidagi barcha 10 ta savolga toʻgʻri javob topildi! 🏆
+              </div>`;
+            document.getElementById("nextBtn").style.display = "block";
+          }
+        }, 700);
+      } else {
+        btn.classList.add("wrong-drop");
+      }
+    }
+
+    function renderStep() {
+      const badge = document.getElementById("stepBadge");
+      const title = document.getElementById("title");
+      const mainArea = document.getElementById("mainArea");
+      const nextBtn = document.getElementById("nextBtn");
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("dot" + i).classList.toggle("active", i === step);
+      }
+
+      if (step === 0) {
+        badge.textContent = "1 / 4 — Salomlashuv";
+        title.textContent = "Assalomu alaykum! 🎂";
+        mainArea.innerHTML = `Assalomu alaykum opa, yaxshimisiz? Bugun jiyanimning tugʻilgan kuni ekan, shu munosabat bilan chin qalbimdan tabriklayman!`;
+        nextBtn.style.display = "block";
+        nextBtn.textContent = "Keyingisi ➔";
+        spawnEmojis(["🎉", "🎂", "💙", "🎈"], 16);
+      } 
+      else if (step === 1) {
+        badge.textContent = "2 / 4 — Katta tabriknoma";
+        title.textContent = "Jiyanim Muxammad Saidga 👑";
+        mainArea.innerHTML = `
+          <div class="long-text">
+            Aziz jiyanim Muxammad Said! Bugun sening hayotingdagi eng quvonchli kun — 3 yoshga toʻlgan tugʻilgan kuning bilan chin yurakdan tabriklayman! <br><br>
+            Senga eng avvalo mustahkam sogʻlik, begʻubor va baxtli bolalik, uzoq umr tilayman. Har bir kuning quvonch, kulgi va shirin xotiralarga toʻla boʻlsin. Katta yigit boʻlib, aqlli, odobli, jasur va el-yurtga foydasi tegadigan komil inson boʻlib ulgʻaygin! <br><br>
+            Opa, shunday shirin va ajoyib farzandning onasi boʻlganingiz bilan sizni ham tabriklayman. Muxammad Saidning baxti va kamolini koʻrib, doimo faxrlanib yurish nasib qilsin! Tugʻilgan kuning muborak boʻlsin, jiyanim!
+          </div>`;
+        nextBtn.style.display = "block";
+        nextBtn.textContent = "Keyingisi (Oʻyin) ➔";
+        spawnEmojis(["🎂", "✨", "💙", "🎁"], 18);
+      } 
+      else if (step === 2) {
+        badge.textContent = "3 / 4 — Muxammad Said haqida oʻyin";
+        title.textContent = "Toʻgʻri javobni toping! 🎯";
+        qIndex = 0;
+        nextBtn.style.display = "none";
+        renderQuiz();
+      } 
+      else if (step === 3) {
+        badge.textContent = "4 / 4 — Bayram sovgʻasi";
+        title.textContent = "Gullar va mehr bilan! 🌹❤️";
+        mainArea.innerHTML = `
+          Opajon, doimo yuzingizdan tabassum arimasin! Muxammad Saidning 3 yoshi yana bir bor muborak boʻlsin! <br><br>
+          <span style="font-size: 32px;">🌹💐❤️🌸🌺💖</span>
+        `;
+        nextBtn.style.display = "block";
+        nextBtn.textContent = "Boshidan koʻrish ↻";
+        spawnEmojis(["🌹", "❤️", "🌸", "💐", "💖", "🌺"], 30);
+      }
+    }
+
+    function nextStep() {
+      step = (step + 1) % 4;
+      renderStep();
+    }
+
+    window.onload = renderStep;
+  </script>
+</body>
+  </html>
+  
